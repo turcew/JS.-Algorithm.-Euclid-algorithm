@@ -7,20 +7,21 @@ function euclidAlgorythm(num1, num2) {
   }
 
   let res;
-  const start = Date.now();
-  while (true) {
-    res = num1 % num2;
-    if (res === 0) {
-      console.log(`while done in ${Date.now() - start} ms`);
-      return num2;
-    }
+  res = num1 % num2;
+
+  while (res !== 0) {
     num1 = num2;
     num2 = res;
+    res = num1 % num2;
   }
+
+  return num2;
 }
 
 try {
+  const start = Date.now();
   console.log(euclidAlgorythm(42504575442, 69578148));
+  console.log(`Done in ${Date.now() - start} ms`);
 } catch (error) {
   console.log(error.message);
 }
